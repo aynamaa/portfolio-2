@@ -982,6 +982,123 @@ footer {
   </div>
 </footer>
 
+<!-- CERTIFICATE MODAL -->
+<div id="cert-modal" onclick="closeCert(event)">
+  <div class="cert-modal-box">
+    <button class="cert-modal-close" onclick="closeCertBtn()">✕</button>
+    <div class="cert-modal-header">
+      <div class="cert-modal-title" id="cert-modal-title"></div>
+      <div class="cert-modal-date" id="cert-modal-date"></div>
+    </div>
+    <div class="cert-modal-img-wrap">
+      <img id="cert-modal-img" src="" alt="Certificate">
+    </div>
+  </div>
+</div>
+
+<style>
+/* ===== CERT CLICKABLE ===== */
+.cert-clickable {
+  cursor: pointer;
+  justify-content: space-between;
+}
+.cert-clickable:hover {
+  background: rgba(0,245,255,0.08);
+  border-color: rgba(0,245,255,0.3);
+  transform: translateX(6px);
+}
+.cert-view-btn {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cyan);
+  white-space: nowrap;
+  margin-left: auto;
+  padding-left: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* ===== CERT MODAL ===== */
+#cert-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(12px);
+  z-index: 99996;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: modalFadeIn 0.3s ease;
+}
+#cert-modal.open { display: flex; }
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.cert-modal-box {
+  background: #0d0220;
+  border: 1px solid rgba(0,245,255,0.2);
+  border-radius: 24px;
+  padding: 2rem;
+  max-width: 860px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 0 60px rgba(0,245,255,0.1), 0 40px 80px rgba(0,0,0,0.6);
+  animation: modalSlideUp 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes modalSlideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.cert-modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,45,120,0.15);
+  border: 1px solid rgba(255,45,120,0.3);
+  color: var(--pink);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  z-index: 10;
+}
+.cert-modal-close:hover { background: rgba(255,45,120,0.3); transform: scale(1.1); }
+.cert-modal-header { margin-bottom: 1.5rem; }
+.cert-modal-title {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.cert-modal-date {
+  font-size: 0.82rem;
+  color: var(--cyan);
+  font-weight: 500;
+}
+.cert-modal-img-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.cert-modal-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #fff;
+}
+@media (max-width: 600px) {
+  .cert-modal-box { padding: 1.2rem; border-radius: 16px; }
+  .cert-modal-title { font-size: 1rem; }
+}
+</style>
+
 <script>
 // ===== DATA =====
 const skills = [
@@ -1172,8 +1289,9 @@ eg.innerHTML = `
     <div class="edu-icon">📜</div>
     <div class="edu-degree">Certifications</div>
     <div class="cert-badges">
-      <div class="cert-badge"><span class="cert-icon">🥷</span><span>Java &amp; DSA — Coding Ninjas (Jan–Feb 2024)</span></div>
-      <div class="cert-badge"><span class="cert-icon">☁️</span><span>Cloud Computing — Microsoft Girls Go Ready (2024)</span></div>
+      <div class="cert-badge cert-clickable" onclick="openCert('coding-ninjas-cert.jpg','Java & DSA — Coding Ninjas','Jan–Feb 2024')"><span class="cert-icon">🥷</span><span>Java &amp; DSA — Coding Ninjas (Jan–Feb 2024)</span><span class="cert-view-btn">View ↗</span></div>
+      <div class="cert-badge cert-clickable" onclick="openCert('microsoft-cert.jpg','Cloud Computing — Microsoft Girls Go Ready','Dec 2023 – Mar 2024')"><span class="cert-icon">☁️</span><span>Cloud Computing — Microsoft Girls Go Ready (2024)</span><span class="cert-view-btn">View ↗</span></div>
+      <div class="cert-badge cert-clickable" onclick="openCert('hackathon.jpg','Katathon 3.0 — 2nd Runner Up','Jan 2024')"><span class="cert-icon">🏆</span><span>Katathon 3.0 — 2nd Runner Up Certificate</span><span class="cert-view-btn">View ↗</span></div>
       <div class="cert-badge"><span class="cert-icon">💻</span><span>Full Stack Development — Internshala (2026)</span></div>
       <div class="cert-badge"><span class="cert-icon">💬</span><span>Communication for Enterprise — Enguru (2023)</span></div>
     </div>
@@ -1333,6 +1451,24 @@ const skillsObs = new IntersectionObserver(entries => {
 }, { threshold: 0.2 });
 const skillsSection = document.getElementById('skills');
 if (skillsSection) skillsObs.observe(skillsSection);
+
+// ===== CERTIFICATE MODAL =====
+function openCert(img, title, date) {
+  document.getElementById('cert-modal-img').src = img;
+  document.getElementById('cert-modal-title').textContent = title;
+  document.getElementById('cert-modal-date').textContent = date;
+  document.getElementById('cert-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCertBtn() {
+  document.getElementById('cert-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeCert(e) {
+  if (e.target === document.getElementById('cert-modal')) closeCertBtn();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCertBtn(); });
+
 </script>
 </body>
 </html>
